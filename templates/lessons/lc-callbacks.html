@@ -1,0 +1,39 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: Callbacks & Observability" %}
+{% set lesson_desc  = "Monitor, log, trace, and debug your LangChain applications with callbacks and LangSmith." %}
+
+{% block theory %}
+<div class="theory-box">
+  Callbacks allow you to hook into every step of a LangChain run — logging tokens, measuring latency,
+  debugging chains. LangSmith provides hosted tracing for production apps.
+</div>
+<pre class="code-block"><span class="kw">class</span> <span class="fn">TimingCallback</span>(BaseCallbackHandler):
+    <span class="kw">def</span> <span class="fn">on_llm_start</span>(self, serialized, prompts, **kwargs):
+        print(<span class="str">f"🚀 LLM called | chars={len(prompts[0])}"</span>)
+    <span class="kw">def</span> <span class="fn">on_llm_end</span>(self, response, **kwargs):
+        print(<span class="str">f"✅ Done | latency={elapsed:.2f}s"</span>)
+    <span class="kw">def</span> <span class="fn">on_chain_error</span>(self, error, **kwargs):
+        print(<span class="str">f"❌ Error: {error}"</span>)
+
+chain.<span class="fn">invoke</span>(inputs, config={<span class="str">"callbacks"</span>: [<span class="fn">TimingCallback</span>()]})</pre>
+<div class="theory-box">
+  <strong>Events:</strong> on_llm_start/end/error · on_chain_start/end/error · on_agent_action/finish · on_tool_start/end/error · on_retriever_start/end
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Run a chain and see callback events</label>
+  <textarea id="lc-cb-input" rows="2">Summarize the history of the internet in 3 bullet points.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('lc-callbacks')">▶ Run with Tracing</button>
+    <span class="spinner" id="lc-callbacks-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Callback Trace Log</label>
+  <div class="agent-log" id="lc-callbacks-log" style="margin-bottom:12px;min-height:80px"></div>
+  <label>Chain Output</label>
+  <div class="response-box" id="lc-callbacks-response">Response will appear here...</div>
+</div>
+{% endblock %}

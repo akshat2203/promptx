@@ -1,0 +1,36 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "3. Chain-of-Thought (CoT) Prompting" %}
+{% set lesson_desc  = "Encourage the model to reason step-by-step before giving a final answer." %}
+
+{% block theory %}
+<div class="theory-box">
+  CoT prompting adds <strong>"Let's think step by step"</strong> to unlock the model's ability to break complex
+  problems into sub-steps — dramatically improving math, logic, and reasoning tasks.
+</div>
+<div class="grid-2">
+  <div class="compare-col">
+    <h4>❌ Without CoT</h4>
+    <div class="theory-box" style="font-size:12px">Q: 5 workers build a wall in 8 days. How many workers for 2 days?<br><br>A: 20 workers (no reasoning shown)</div>
+  </div>
+  <div class="compare-col">
+    <h4>✅ With CoT</h4>
+    <div class="theory-box" style="font-size:12px">Step 1: Total work = 5×8 = 40 worker-days<br>Step 2: Need in 2 days<br>Step 3: Workers = 40÷2 = 20<br><br>A: 20 workers ✓</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Problem (CoT will be auto-applied)</label>
+  <textarea id="cot-input" rows="3">A store has 120 items. 30% are books, 25% are electronics. Books cost $15 each and electronics $45 each. What is the total value of books and electronics combined?</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('cot')">▶ Run with CoT</button>
+    <button class="btn btn-secondary" onclick="runLab('cot-without')">Run without CoT</button>
+    <span class="spinner" id="cot-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Reasoning Output</label>
+  <div class="response-box" id="cot-response">Response will appear here...</div>
+</div>
+{% endblock %}

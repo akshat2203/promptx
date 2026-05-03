@@ -1,0 +1,51 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "4. Role Prompting (System Prompting)" %}
+{% set lesson_desc  = "Assign the model a persona or role to shape its tone, expertise, and response style." %}
+
+{% block theory %}
+<div class="theory-box">
+  By telling the model <strong>"You are a [role]..."</strong>, you anchor its responses to a specific
+  perspective, expertise level, and communication style. This is the foundation of persona-based AI products.
+</div>
+<pre class="code-block"><span class="kw">roles</span> = {
+  <span class="str">"expert"</span>:  <span class="str">"You are a senior data scientist with 15 years of ML experience..."</span>,
+  <span class="str">"teacher"</span>: <span class="str">"You are a patient 5th-grade science teacher..."</span>,
+  <span class="str">"critic"</span>:  <span class="str">"You are a Michelin-star food critic..."</span>
+}</pre>
+<div class="theory-box">
+  <strong>Role Dimensions:</strong><br>
+  • <strong>Expertise Level:</strong> Beginner, expert, domain specialist<br>
+  • <strong>Communication Style:</strong> Formal, casual, technical, storytelling<br>
+  • <strong>Personality:</strong> Encouraging, critical, Socratic, playful<br>
+  • <strong>Constraints:</strong> "Only respond in bullet points", "Always cite sources"
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Select a Role</label>
+  <select id="role-select" onchange="toggleCustomRole()">
+    <option value="expert">Senior Software Engineer (Technical Expert)</option>
+    <option value="teacher">5th Grade Teacher (Simple Explanations)</option>
+    <option value="ceo">Startup CEO (Business Perspective)</option>
+    <option value="poet">Creative Poet (Metaphorical Language)</option>
+    <option value="custom">Custom Role...</option>
+  </select>
+
+  <div id="custom-role-div" style="display:none; margin-top:10px">
+    <label>Custom Role Description</label>
+    <textarea id="custom-role" rows="2" placeholder="You are a..."></textarea>
+  </div>
+
+  <label style="margin-top:12px">Question / Task</label>
+  <textarea id="role-input" rows="3">Explain how machine learning works.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('role')">▶ Run with Role</button>
+    <span class="spinner" id="role-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Response</label>
+  <div class="response-box" id="role-response">Response will appear here...</div>
+</div>
+{% endblock %}

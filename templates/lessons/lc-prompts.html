@@ -1,0 +1,55 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: PromptTemplates" %}
+{% set lesson_desc  = "Dynamic prompt construction with variables, chat formats, and few-shot templates." %}
+
+{% block theory %}
+<div class="theory-box">
+  LangChain PromptTemplates let you parameterize prompts with variables, making them reusable and composable.
+</div>
+<pre class="code-block"><span class="cm"># 1. Basic PromptTemplate</span>
+template = <span class="fn">PromptTemplate</span>(
+    input_variables=[<span class="str">"product"</span>, <span class="str">"tone"</span>],
+    template=<span class="str">"Write a {tone} description for {product}."</span>
+)
+<span class="cm"># 2. ChatPromptTemplate</span>
+chat = ChatPromptTemplate.<span class="fn">from_messages</span>([
+    (<span class="str">"system"</span>, <span class="str">"You are an expert in {domain}."</span>),
+    (<span class="str">"human"</span>,  <span class="str">"{question}"</span>)
+])
+<span class="cm"># 3. MessagesPlaceholder (for memory)</span>
+prompt = ChatPromptTemplate.<span class="fn">from_messages</span>([
+    (<span class="str">"system"</span>, <span class="str">"You are helpful."</span>),
+    <span class="fn">MessagesPlaceholder</span>(variable_name=<span class="str">"history"</span>),
+    (<span class="str">"human"</span>, <span class="str">"{input}"</span>)
+])</pre>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Template (use {variable} placeholders)</label>
+  <textarea id="pt-template" rows="3">You are an expert in {domain}. Explain {topic} in exactly 3 bullet points, each under 20 words, suitable for a {audience}.</textarea>
+
+  <div class="grid-2" style="margin-top:12px; gap:8px">
+    <div>
+      <label>domain</label>
+      <input type="text" id="pt-var1" value="quantum computing" />
+    </div>
+    <div>
+      <label>topic</label>
+      <input type="text" id="pt-var2" value="quantum entanglement" />
+    </div>
+    <div style="margin-top:8px">
+      <label>audience</label>
+      <input type="text" id="pt-var3" value="high school student" />
+    </div>
+  </div>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('lc-prompts')">▶ Run Template</button>
+    <span class="spinner" id="lc-prompts-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Filled Template + Output</label>
+  <div class="response-box" id="lc-prompts-response">Response will appear here...</div>
+</div>
+{% endblock %}

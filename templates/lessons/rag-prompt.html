@@ -1,0 +1,43 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "8. RAG Prompting" %}
+{% set lesson_desc  = "Retrieval-Augmented Generation — inject retrieved context into prompts to ground responses in facts." %}
+
+{% block theory %}
+<div class="theory-box">
+  RAG combines a <strong>retrieval system</strong> (vector DB or search) with LLM generation. Retrieved documents
+  are injected into the prompt as context, enabling the model to answer questions about documents it wasn't trained on.
+</div>
+<div class="chain-visual">
+  <div class="chain-node">User Query</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Embed Query</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Vector Search</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Inject Context</div><div class="chain-arrow">→</div>
+  <div class="chain-node">LLM Answer</div>
+</div>
+<pre class="code-block"><span class="str">"""Use ONLY the following context to answer.
+If the answer isn't in the context, say "I don't have that information."
+
+Context:
+{retrieved_documents}
+
+Question: {question}
+Answer:"""</span></pre>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Context Documents (paste relevant passages)</label>
+  <textarea id="rag-context" rows="4">QuantumLeap AI was founded in 2021 by Dr. Sarah Chen and Marcus Webb. Their product MediScan Pro received FDA clearance in March 2023 and is deployed in 340 hospitals across North America. Annual revenue for 2023 was $28M, up 180% YoY.</textarea>
+
+  <label style="margin-top:12px">Question (based on above context)</label>
+  <input type="text" id="rag-question" value="When was QuantumLeap AI founded and what is their main product?" />
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('rag')">▶ Run RAG Prompt</button>
+    <span class="spinner" id="rag-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Grounded Answer</label>
+  <div class="response-box" id="rag-response">Response will appear here...</div>
+</div>
+{% endblock %}

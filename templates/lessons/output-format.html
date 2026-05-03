@@ -1,0 +1,56 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "9. Output Formatting Prompts" %}
+{% set lesson_desc  = "Control the exact structure of model outputs — JSON, Markdown, tables, XML, and more." %}
+
+{% block theory %}
+<div class="theory-box">
+  Explicitly specifying output format increases reliability for downstream parsing. Use schemas, examples,
+  and format constraints to get structured, machine-readable outputs.
+</div>
+<pre class="code-block"><span class="cm"># JSON Output Prompt</span>
+<span class="str">"""Extract info and return ONLY valid JSON. No explanation.
+
+Schema:
+{
+  "name": string,
+  "price": number,
+  "features": [string],
+  "rating": number
+}
+
+Text: "Sony WH-1000XM5 ($349): ANC, 30hr battery. Rated 4.8/5."
+
+JSON:"""</span></pre>
+<div class="theory-box">
+  <strong>Format Strategies:</strong><br>
+  • JSON: "Return ONLY valid JSON, no explanation"<br>
+  • Markdown Table: "Format as a Markdown table with columns..."<br>
+  • Numbered list: "Give exactly 5 points, numbered 1-5"<br>
+  • XML: Provide the exact XML schema to fill<br>
+  • CSV: "Return as CSV with header row"
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Output Format</label>
+  <select id="format-type">
+    <option value="json">JSON Object</option>
+    <option value="markdown_table">Markdown Table</option>
+    <option value="csv">CSV Format</option>
+    <option value="numbered">Numbered List</option>
+    <option value="xml">XML</option>
+  </select>
+
+  <label style="margin-top:12px">Input to Structure</label>
+  <textarea id="format-input" rows="3">List the top 4 programming languages in 2024 with their primary use case, year created, and relative popularity (High/Medium/Low).</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('output-format')">▶ Format Output</button>
+    <span class="spinner" id="output-format-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Structured Response</label>
+  <div class="response-box" id="output-format-response">Response will appear here...</div>
+</div>
+{% endblock %}

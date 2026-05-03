@@ -1,0 +1,45 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "10. Meta-Prompting" %}
+{% set lesson_desc  = "Use an LLM to generate, improve, or evaluate prompts — prompting about prompting." %}
+
+{% block theory %}
+<div class="theory-box">
+  Meta-prompting uses the LLM itself to <strong>create, critique, or optimize prompts</strong>. Describe what you
+  want in plain English and ask the model to write the best prompt for it.
+</div>
+<pre class="code-block"><span class="cm"># Meta-Prompt: Generate a better prompt</span>
+meta = <span class="str">"""You are an expert prompt engineer.
+Write a highly effective prompt for this task:
+
+Task: {task_description}
+
+The prompt should:
+1. Clearly define the role and context
+2. Specify input/output format
+3. Include examples if helpful
+4. Handle edge cases
+
+Optimized Prompt:"""</span></pre>
+<div class="theory-box">
+  <strong>Use Cases:</strong><br>
+  • Automated prompt optimization<br>
+  • Prompt evaluation and scoring<br>
+  • Generating A/B test variations<br>
+  • Iterative prompt refinement pipelines
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Describe what you want the LLM to do (plain English)</label>
+  <textarea id="meta-input" rows="3">I want to extract all the action items from meeting notes and format them as tasks with owner name, deadline, and priority level.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('meta-prompt')">▶ Generate Optimized Prompt</button>
+    <span class="spinner" id="meta-prompt-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Generated Prompt</label>
+  <div class="response-box" id="meta-prompt-response">Your optimized prompt will appear here...</div>
+</div>
+{% endblock %}

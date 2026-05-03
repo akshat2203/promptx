@@ -1,0 +1,41 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: RAG Pipeline" %}
+{% set lesson_desc  = "Build complete Retrieval-Augmented Generation pipelines with vector stores and retrievers." %}
+
+{% block theory %}
+<div class="theory-box">
+  LangChain provides all the building blocks for a full RAG pipeline: document loaders, text splitters,
+  embedding models, vector stores, retrievers, and QA chains.
+</div>
+<div class="chain-visual">
+  <div class="chain-node">📄 Docs</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Split</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Embed</div><div class="chain-arrow">→</div>
+  <div class="chain-node">VectorDB</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Retrieve</div><div class="chain-arrow">→</div>
+  <div class="chain-node">LLM</div>
+</div>
+<pre class="code-block">splitter    = <span class="fn">RecursiveCharacterTextSplitter</span>(chunk_size=<span class="str">500</span>)
+chunks      = splitter.<span class="fn">split_documents</span>(docs)
+vectorstore = Chroma.<span class="fn">from_documents</span>(chunks, <span class="fn">OpenAIEmbeddings</span>())
+retriever   = vectorstore.<span class="fn">as_retriever</span>(search_kwargs={<span class="str">"k"</span>: 4})
+rag_chain   = <span class="fn">RetrievalQA</span>.<span class="fn">from_chain_type</span>(llm=llm, retriever=retriever)</pre>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Knowledge Base (your document)</label>
+  <textarea id="lc-rag-docs" rows="4">LangChain was created by Harrison Chase and released in October 2022. It gained 50,000 GitHub stars in a year. LangChain Expression Language (LCEL) was introduced in 2023. LangSmith is the observability platform companion. LangGraph extends LangChain for stateful multi-actor applications.</textarea>
+
+  <label style="margin-top:12px">Query</label>
+  <input type="text" id="lc-rag-query" value="When was LangChain created and what is LCEL?" />
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('lc-rag')">▶ Run RAG Pipeline</button>
+    <span class="spinner" id="lc-rag-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">RAG Answer</label>
+  <div class="response-box" id="lc-rag-response">Response will appear here...</div>
+</div>
+{% endblock %}

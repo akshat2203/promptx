@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptX v2 — Learn. Prompt. Build.</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════ -->
+<header class="header">
+  <div class="header-left">
+    <span class="header-icon">⚡</span>
+    <div>
+      <h1>PromptX <span style="font-size:13px;font-weight:400;color:#64748b;letter-spacing:0">v2</span></h1>
+      <p>Learn. Prompt. Build. — Master Prompt Engineering &amp; LangChain with live AI labs</p>
+    </div>
+  </div>
+</header>
+
+<!-- ══ LAYOUT ═══════════════════════════════════════════════ -->
+  <!-- Ollama health banner -->
+  <div id="health-banner" style="background:#1a0d0d;color:#f87171;padding:9px 20px;font-size:12px;border-bottom:1px solid #3d1515;">🔄 Checking Ollama connection...</div>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+  <nav class="sidebar" id="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Prompt Engineering</div>
+      {% set pe_lessons = [
+        ('zero-shot',       '1', 'Zero-Shot'),
+        ('few-shot',        '2', 'Few-Shot'),
+        ('cot',             '3', 'Chain-of-Thought'),
+        ('role',            '4', 'Role Prompting'),
+        ('self-consistency','5', 'Self-Consistency'),
+        ('tree-of-thought', '6', 'Tree of Thought'),
+        ('react',           '7', 'ReAct Prompting'),
+        ('rag-prompt',      '8', 'RAG Prompting'),
+        ('output-format',   '9', 'Output Formatting'),
+        ('meta-prompt',     '10','Meta-Prompting'),
+      ] %}
+      {% for lid, icon, label in pe_lessons %}
+      <a href="/?lesson={{ lid }}" class="nav-item {% if active_lesson == lid %}active{% endif %}">
+        <span class="nav-icon">{{ icon }}</span>
+        <span>{{ label }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">LangChain Topics</div>
+      {% set lc_lessons = [
+        ('lc-chains',    '🔗', 'LLMs & Chains'),
+        ('lc-prompts',   '📝', 'PromptTemplates'),
+        ('lc-memory',    '💾', 'Memory'),
+        ('lc-tools',     '🛠', 'Tools & Agents'),
+        ('lc-rag',       '📚', 'RAG Pipeline'),
+        ('lc-parsers',   '⚙️', 'Output Parsers'),
+        ('lc-callbacks', '📡', 'Callbacks'),
+      ] %}
+      {% for lid, icon, label in lc_lessons %}
+      <a href="/?lesson={{ lid }}" class="nav-item {% if active_lesson == lid %}active{% endif %}">
+        <span class="nav-icon">{{ icon }}</span>
+        <span>{{ label }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">AI Labs</div>
+      {% set lab_lessons = [
+        ('playground', '🧪', 'Free Playground', 'Live'),
+        ('compare',    '⚖️', 'Compare Prompts', ''),
+        ('agent-demo', '🤖', 'Agent Demo',      'Live'),
+      ] %}
+      {% for lid, icon, label, badge in lab_lessons %}
+      <a href="/?lesson={{ lid }}" class="nav-item {% if active_lesson == lid %}active{% endif %}">
+        <span class="nav-icon">{{ icon }}</span>
+        <span>{{ label }}</span>
+        {% if badge %}<span class="badge new">{{ badge }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+
+  </nav>
+
+  <!-- ── MAIN CONTENT ─────────────────────────────────────── -->
+  <main class="main">
+    <div class="content-area">
+      {% include "lessons/" + active_lesson + ".html" %}
+    </div>
+  </main>
+
+</div><!-- .layout -->
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

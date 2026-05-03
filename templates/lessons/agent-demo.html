@@ -1,0 +1,42 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "🤖 Live Agent Demo" %}
+{% set lesson_desc  = "Watch a ReAct-style agent reason, plan, and execute multi-step tasks in real time." %}
+
+{% block theory %}
+<div class="theory-box">
+  An agent is an LLM that can take actions. It runs in a loop: <strong>Observe</strong> the task →
+  <strong>Think</strong> about what to do → <strong>Act</strong> (call a tool) → repeat until done.
+</div>
+<div class="tag-list">
+  <span class="chip chip-blue">🔍 search(query)</span>
+  <span class="chip chip-green">🧮 calculate(expr)</span>
+  <span class="chip chip-amber">📅 get_date()</span>
+  <span class="chip chip-purple">📝 summarize(text)</span>
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Task Preset</label>
+  <select id="agent-preset" onchange="loadAgentPreset()">
+    <option value="custom">Custom Task...</option>
+    <option value="math">Math + reasoning task</option>
+    <option value="research">Research + synthesis task</option>
+    <option value="plan">7-day learning plan</option>
+  </select>
+
+  <label style="margin-top:12px">Agent Task</label>
+  <textarea id="agent-task" rows="3">Calculate the compound interest on $10,000 invested at 7% annually for 20 years, then explain what this tells us about long-term investing.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runAgent()">▶ Launch Agent</button>
+    <span class="spinner" id="agent-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Agent Trace (Thought / Action / Observation)</label>
+  <div class="agent-log" id="agent-trace" style="min-height:100px;margin-bottom:12px"></div>
+
+  <label>Final Answer</label>
+  <div class="response-box" id="agent-final">Agent will respond here...</div>
+</div>
+{% endblock %}

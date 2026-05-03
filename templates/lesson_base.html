@@ -1,0 +1,17 @@
+<!-- templates/lesson_base.html — all lesson pages extend this -->
+<div class="lesson-header">
+  <div class="lesson-title">{{ lesson_title }}</div>
+  <div class="lesson-desc">{{ lesson_desc }}</div>
+</div>
+
+<div class="card">
+  <div class="card-title">📖 Theory</div>
+  {% block theory %}{% endblock %}
+</div>
+
+<div class="lab-area">
+  <div class="lab-header">
+    <span class="lab-title">🧪 Live Lab</span>
+  </div>
+  {% block lab %}{% endblock %}
+</div>

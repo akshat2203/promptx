@@ -1,0 +1,45 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "6. Tree of Thought (ToT)" %}
+{% set lesson_desc  = "Explore multiple reasoning branches simultaneously, allowing the model to evaluate and backtrack." %}
+
+{% block theory %}
+<div class="theory-box">
+  ToT structures thinking as a <strong>tree of intermediate steps</strong>, where the model generates multiple
+  possibilities at each step, evaluates them, and explores the most promising branches.
+</div>
+<div class="chain-visual">
+  <div class="chain-node">Problem</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Branch A ✓</div><div class="chain-arrow">→</div>
+  <div class="chain-node">A1</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Solution</div>
+</div>
+<div class="chain-visual" style="opacity:0.5">
+  <div class="chain-node" style="visibility:hidden">Problem</div><div class="chain-arrow" style="visibility:hidden">→</div>
+  <div class="chain-node">Branch B ✗</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Backtrack</div>
+</div>
+<pre class="code-block"><span class="cm"># ToT-style "Expert Game" prompt</span>
+<span class="str">"""Imagine 3 experts solving this problem.
+Each writes one reasoning step, then we evaluate.
+If an expert is wrong, they leave.
+Problem: {problem}
+
+Expert 1 (Analytical):
+Expert 2 (Creative):
+Expert 3 (Systematic):"""</span></pre>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Problem for Multi-Expert Discussion</label>
+  <textarea id="tot-input" rows="3">Design the most efficient route for a delivery driver visiting 5 locations: Downtown, Airport, Mall, University, and Harbor — starting and ending at the city-center warehouse.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('tree-of-thought')">▶ Run Tree of Thought</button>
+    <span class="spinner" id="tree-of-thought-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Multi-Expert Reasoning</label>
+  <div class="response-box" id="tree-of-thought-response">Response will appear here...</div>
+</div>
+{% endblock %}

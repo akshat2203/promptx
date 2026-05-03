@@ -1,0 +1,44 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: Output Parsers" %}
+{% set lesson_desc  = "Parse LLM outputs into structured Python objects — Pydantic, JSON, lists, and more." %}
+
+{% block theory %}
+<div class="theory-box">
+  Output parsers take the raw LLM string response and convert it into a structured Python object —
+  enabling type-safe, validated data from language models.
+</div>
+<pre class="code-block"><span class="kw">class</span> <span class="fn">MovieReview</span>(BaseModel):
+    title:   str       = <span class="fn">Field</span>(description=<span class="str">"Movie title"</span>)
+    rating:  float     = <span class="fn">Field</span>(description=<span class="str">"Rating 1-10"</span>)
+    pros:    list[str] = <span class="fn">Field</span>(description=<span class="str">"3 positives"</span>)
+    verdict: str       = <span class="fn">Field</span>(description=<span class="str">"One sentence verdict"</span>)
+
+parser = <span class="fn">PydanticOutputParser</span>(pydantic_object=MovieReview)
+chain  = prompt | llm | parser   <span class="cm"># returns typed MovieReview object</span></pre>
+<div class="theory-box">
+  <strong>Parser Types:</strong> StrOutputParser, JsonOutputParser, PydanticOutputParser,
+  CommaSeparatedListOutputParser, DatetimeOutputParser, EnumOutputParser
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Parser Type</label>
+  <select id="parser-type">
+    <option value="json">JSON Parser</option>
+    <option value="list">List Parser (comma-separated)</option>
+    <option value="pydantic">Pydantic (structured fields)</option>
+  </select>
+
+  <label style="margin-top:12px">Extraction Task</label>
+  <textarea id="lc-parser-input" rows="3">From this review extract structured info: "The Godfather (1972) directed by Coppola is a masterpiece. Amazing acting, compelling story, iconic music. Small flaw: slow first 20 min. 9.5/10."</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('lc-parsers')">▶ Parse Output</button>
+    <span class="spinner" id="lc-parsers-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Parsed Result</label>
+  <div class="response-box" id="lc-parsers-response">Response will appear here...</div>
+</div>
+{% endblock %}

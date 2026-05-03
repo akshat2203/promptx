@@ -1,0 +1,42 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "2. Few-Shot Prompting" %}
+{% set lesson_desc  = "Provide a few input-output examples to guide the model toward the desired format and behavior." %}
+
+{% block theory %}
+<div class="theory-box">
+  Few-shot prompting includes <strong>2–5 examples</strong> before asking the actual question.
+  Examples demonstrate the pattern, format, and expected output — dramatically improving accuracy.
+</div>
+<pre class="code-block"><span class="str">Text: "The pizza was amazing!" → Positive
+Text: "Terrible service, never coming back." → Negative
+Text: "The weather is okay today." → Neutral
+Text: "I just got promoted at work!" → ???</span></pre>
+<div class="theory-box">
+  <strong>Best Practices:</strong><br>
+  • Keep examples consistent in format<br>
+  • Include diverse examples covering edge cases<br>
+  • 3–5 examples is usually optimal<br>
+  • Put the most similar example closest to the query
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Examples (one per line: input | output)</label>
+  <textarea id="fs-examples" rows="4">The food was incredible! | Positive
+Worst experience ever. | Negative
+It was okay, nothing special. | Neutral
+Absolutely loved every bite! | Positive</textarea>
+
+  <label style="margin-top:12px">Test Input</label>
+  <input type="text" id="fs-input" value="I waited 45 minutes and the food was cold." />
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('few-shot')">▶ Run Few-Shot</button>
+    <span class="spinner" id="few-shot-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Model Response</label>
+  <div class="response-box" id="few-shot-response">Response will appear here...</div>
+</div>
+{% endblock %}

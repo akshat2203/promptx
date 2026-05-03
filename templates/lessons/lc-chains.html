@@ -1,0 +1,57 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: LLMs & Chains" %}
+{% set lesson_desc  = "The foundation of LangChain — wrapping LLMs and connecting them with chains using LCEL." %}
+
+{% block theory %}
+<div class="theory-box">
+  LangChain is a framework for building LLM applications. Core components: <strong>LLMs/ChatModels</strong>,
+  <strong>Prompts</strong>, <strong>Chains</strong>, <strong>Memory</strong>, <strong>Tools</strong>, and <strong>Agents</strong>.
+</div>
+<div class="chain-visual">
+  <div class="chain-node">Input</div><div class="chain-arrow">→</div>
+  <div class="chain-node">PromptTemplate</div><div class="chain-arrow">→</div>
+  <div class="chain-node">LLM</div><div class="chain-arrow">→</div>
+  <div class="chain-node">OutputParser</div><div class="chain-arrow">→</div>
+  <div class="chain-node">Output</div>
+</div>
+<pre class="code-block"><span class="kw">from</span> langchain_openai <span class="kw">import</span> ChatOpenAI
+<span class="kw">from</span> langchain_core.prompts <span class="kw">import</span> ChatPromptTemplate
+<span class="kw">from</span> langchain_core.output_parsers <span class="kw">import</span> StrOutputParser
+
+llm    = <span class="fn">ChatOpenAI</span>(model=<span class="str">"gpt-4o-mini"</span>)
+prompt = ChatPromptTemplate.<span class="fn">from_messages</span>([
+    (<span class="str">"system"</span>, <span class="str">"You are a helpful assistant."</span>),
+    (<span class="str">"human"</span>,  <span class="str">"{question}"</span>)
+])
+chain  = prompt | llm | <span class="fn">StrOutputParser</span>()   <span class="cm"># LCEL pipe operator</span>
+result = chain.<span class="fn">invoke</span>({<span class="str">"question"</span>: <span class="str">"What is LangChain?"</span>})</pre>
+<div class="theory-box">
+  <strong>Chain Types:</strong><br>
+  • <strong>LLMChain:</strong> Prompt + LLM (basic)<br>
+  • <strong>SequentialChain:</strong> Output of one feeds the next<br>
+  • <strong>RouterChain:</strong> Routes to different chains based on input<br>
+  • <strong>LCEL:</strong> Modern composable approach with | operator
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Chain Type to Simulate</label>
+  <select id="lc-chain-type">
+    <option value="basic">Basic LLMChain (prompt → llm → parse)</option>
+    <option value="sequential">Sequential Chain (step1 → step2)</option>
+    <option value="router">RouterChain (classify then handle)</option>
+  </select>
+
+  <label style="margin-top:12px">Input</label>
+  <textarea id="lc-chain-input" rows="2">What are the main use cases for LangChain in production?</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('lc-chains')">▶ Simulate Chain</button>
+    <span class="spinner" id="lc-chains-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Chain Output</label>
+  <div class="response-box" id="lc-chains-response">Response will appear here...</div>
+</div>
+{% endblock %}

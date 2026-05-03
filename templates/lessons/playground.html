@@ -1,0 +1,45 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "🧪 Free Prompt Playground" %}
+{% set lesson_desc  = "Test any prompt with full control over system message, technique, and token count." %}
+
+{% block theory %}
+<div class="theory-box">
+  The playground lets you experiment freely with any prompt technique. Select a technique to auto-apply
+  the right modifier (CoT suffix, ReAct format, etc.) to your prompt before sending.
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <div class="grid-2">
+    <div>
+      <label>Technique</label>
+      <select id="pg-technique">
+        <option value="direct">Direct (no technique)</option>
+        <option value="cot">Chain-of-Thought</option>
+        <option value="react">ReAct Format</option>
+      </select>
+    </div>
+    <div>
+      <label>Max Tokens (~words)</label>
+      <input type="text" id="pg-tokens" value="400" />
+    </div>
+  </div>
+
+  <label style="margin-top:12px">System Message (optional)</label>
+  <textarea id="pg-system" rows="2">You are a concise, precise AI assistant. Give focused, useful answers.</textarea>
+
+  <label style="margin-top:12px">Your Prompt</label>
+  <textarea id="pg-prompt" rows="5">Explain the concept of entropy in thermodynamics and give a real-world everyday example that makes it intuitive.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('playground')">▶ Run Prompt</button>
+    <button class="btn btn-secondary" onclick="clearPlayground()">🗑 Clear</button>
+    <span class="spinner" id="playground-spin" style="display:none"></span>
+    <span id="pg-tokens-used" style="font-size:11px;color:#64748b;margin-left:auto"></span>
+  </div>
+
+  <label style="margin-top:12px">Response</label>
+  <div class="response-box" id="playground-response" style="min-height:160px">Response will appear here...</div>
+</div>
+{% endblock %}

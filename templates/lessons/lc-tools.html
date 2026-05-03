@@ -1,0 +1,41 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: Tools & Agents" %}
+{% set lesson_desc  = "Give your LLM the ability to use external tools and make autonomous decisions." %}
+
+{% block theory %}
+<div class="theory-box">
+  LangChain Agents use an LLM as a <strong>reasoning engine</strong> to decide which tools to use and in what order.
+  Agent loop: Observe → Think → Act → Repeat until done.
+</div>
+<pre class="code-block">tools = [
+    <span class="fn">DuckDuckGoSearchRun</span>(),
+    <span class="fn">PythonREPLTool</span>(),
+    <span class="fn">Tool</span>(name=<span class="str">"Calculator"</span>, func=eval,
+         description=<span class="str">"Evaluates math expressions"</span>)
+]
+agent    = <span class="fn">create_react_agent</span>(llm=llm, tools=tools, prompt=react_prompt)
+executor = <span class="fn">AgentExecutor</span>(agent=agent, tools=tools, verbose=<span class="kw">True</span>)
+executor.<span class="fn">invoke</span>({<span class="str">"input"</span>: <span class="str">"Search BTC price and calculate 15% of it"</span>})</pre>
+<div class="theory-box">
+  <strong>Agent Types:</strong><br>
+  • <strong>ReAct:</strong> Thought/Action/Observation loop<br>
+  • <strong>OpenAI Functions:</strong> Native function calling<br>
+  • <strong>Plan-and-Execute:</strong> Plans all steps first<br>
+  • <strong>Self-Ask:</strong> Decomposes into sub-questions
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Agent Task</label>
+  <textarea id="lc-tools-input" rows="2">Find who invented the telephone and calculate how many years ago that was from 2024.</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('lc-tools')">▶ Simulate Agent Run</button>
+    <span class="spinner" id="lc-tools-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Agent Trace</label>
+  <div class="response-box" id="lc-tools-response">Agent trace will appear here...</div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+# ⚡ PromptX v2 — Docker Compose
+# Runs Flask app + Ollama side by side
+
+services:
+
+  # ── Ollama (local LLM server) ─────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: promptx-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  # ── PromptX Flask App ─────────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: promptx-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./config/.env
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  # ── Optional Redis Cache ───────────────────────────────────
+  # Uncomment to enable Redis caching
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: promptx-redis
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
+
+volumes:
+  ollama_data:

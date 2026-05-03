@@ -1,0 +1,36 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "5. Self-Consistency Prompting" %}
+{% set lesson_desc  = "Generate multiple reasoning paths and pick the most consistent answer — great for reducing hallucinations." %}
+
+{% block theory %}
+<div class="theory-box">
+  Self-consistency runs the same prompt <strong>multiple times with temperature > 0</strong> to get diverse
+  reasoning paths, then picks the most frequent answer (majority vote). It improves reliability on complex problems.
+</div>
+<pre class="code-block"><span class="kw">from</span> collections <span class="kw">import</span> Counter
+
+<span class="kw">def</span> <span class="fn">self_consistent_answer</span>(problem, n=5):
+    answers = []
+    <span class="kw">for</span> _ <span class="kw">in</span> range(n):
+        resp = llm(problem + <span class="str">" Think step by step."</span>, temperature=0.7)
+        answers.append(extract_final_answer(resp))
+    <span class="kw">return</span> Counter(answers).most_common(1)[0][0]</pre>
+<div class="theory-box">
+  <strong>Best for:</strong> Mathematical word problems, logical reasoning, factual QA that might hallucinate, tasks where accuracy matters more than speed.
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Reasoning Problem</label>
+  <textarea id="sc-input" rows="3">In a class of 30 students, 60% passed math, 70% passed science, and 45% passed both. How many students passed at least one subject?</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('self-consistency')">▶ Run Self-Consistency Demo</button>
+    <span class="spinner" id="self-consistency-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Response (3 reasoning paths + consensus)</label>
+  <div class="response-box" id="self-consistency-response">Response will appear here...</div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "LangChain: Memory Systems" %}
+{% set lesson_desc  = "Give your chains persistent memory across turns — conversation buffers, summaries, and vector store memory." %}
+
+{% block theory %}
+<div class="theory-box">
+  LangChain Memory stores conversation history and injects it back into prompts. Different memory types
+  trade off between <strong>context length</strong> and <strong>detail retention</strong>.
+</div>
+<div class="grid-2">
+  <div class="compare-col"><h4>ConversationBufferMemory</h4>
+    <p style="font-size:12px;color:#94a3b8">Stores ALL messages verbatim.<br><span style="color:#4ade80">✓</span> Perfect recall &nbsp;<span style="color:#f87171">✗</span> Token-heavy</p></div>
+  <div class="compare-col"><h4>ConversationSummaryMemory</h4>
+    <p style="font-size:12px;color:#94a3b8">Summarizes older messages with LLM.<br><span style="color:#4ade80">✓</span> Scales well &nbsp;<span style="color:#f87171">✗</span> May lose details</p></div>
+  <div class="compare-col" style="margin-top:8px"><h4>BufferWindowMemory</h4>
+    <p style="font-size:12px;color:#94a3b8">Keeps last K messages only.<br><span style="color:#4ade80">✓</span> Predictable tokens &nbsp;<span style="color:#f87171">✗</span> Forgets old</p></div>
+  <div class="compare-col" style="margin-top:8px"><h4>VectorStoreRetrieverMemory</h4>
+    <p style="font-size:12px;color:#94a3b8">Semantic search over past messages.<br><span style="color:#4ade80">✓</span> Smart recall &nbsp;<span style="color:#f87171">✗</span> Setup complex</p></div>
+</div>
+<pre class="code-block">memory = <span class="fn">ConversationBufferMemory</span>()
+chain  = <span class="fn">ConversationChain</span>(llm=llm, memory=memory)
+chain.<span class="fn">predict</span>(input=<span class="str">"My name is Alex."</span>)
+chain.<span class="fn">predict</span>(input=<span class="str">"What's my name?"</span>)  <span class="cm"># Remembers "Alex"</span></pre>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <div id="memory-chat-log" class="agent-log" style="min-height:140px;max-height:220px;margin-bottom:12px">
+    <div style="color:#475569;font-size:12px;text-align:center;padding:20px">Start chatting — the AI will remember what you say.</div>
+  </div>
+
+  <div style="display:flex;gap:8px">
+    <input type="text" id="memory-input" placeholder="Chat with memory-aware AI..." style="flex:1" />
+    <button class="btn btn-primary btn-sm" onclick="sendMemoryChat()">Send</button>
+    <button class="btn btn-secondary btn-sm" onclick="clearMemoryChat()">Clear</button>
+    <span class="spinner" id="memory-spin" style="display:none"></span>
+  </div>
+  <p style="margin-top:8px;font-size:11px;color:#475569">💡 Tell it your name, then ask "what's my name?" to see memory in action</p>
+</div>
+{% endblock %}

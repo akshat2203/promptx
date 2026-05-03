@@ -1,0 +1,41 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "⚖️ Prompt Comparison Lab" %}
+{% set lesson_desc  = "Run two prompts side-by-side to see how wording changes affect output quality." %}
+
+{% block theory %}
+<div class="theory-box">
+  Small changes in prompt wording can dramatically affect output quality, specificity, and usefulness.
+  Compare a vague prompt vs. a well-engineered one side-by-side.
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <div class="grid-2">
+    <div>
+      <label>Prompt A (weak / vague)</label>
+      <textarea id="cmp-a" rows="5">Tell me about climate change.</textarea>
+      <div class="lab-actions" style="margin-top:8px">
+        <button class="btn btn-primary btn-sm" onclick="runCompare('a')">▶ Run A</button>
+        <span class="spinner" id="compare-a-spin" style="display:none"></span>
+      </div>
+      <label style="margin-top:10px">Output A</label>
+      <div class="response-box" id="compare-a-out" style="min-height:140px">...</div>
+    </div>
+    <div>
+      <label>Prompt B (improved)</label>
+      <textarea id="cmp-b" rows="5">You are a climate scientist. In exactly 4 bullet points, explain the top 4 human-caused drivers of climate change and their relative contribution. Use percentages where known.</textarea>
+      <div class="lab-actions" style="margin-top:8px">
+        <button class="btn btn-primary btn-sm" onclick="runCompare('b')">▶ Run B</button>
+        <span class="spinner" id="compare-b-spin" style="display:none"></span>
+      </div>
+      <label style="margin-top:10px">Output B</label>
+      <div class="response-box" id="compare-b-out" style="min-height:140px">...</div>
+    </div>
+  </div>
+  <div class="lab-actions" style="margin-top:12px">
+    <button class="btn btn-primary" onclick="runBothCompare()">▶ Run Both Simultaneously</button>
+    <span class="spinner" id="compare-both-spin" style="display:none"></span>
+  </div>
+</div>
+{% endblock %}

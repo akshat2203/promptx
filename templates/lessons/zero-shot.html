@@ -1,0 +1,43 @@
+{% extends "lesson_base.html" %}
+{% set lesson_title = "1. Zero-Shot Prompting" %}
+{% set lesson_desc  = "Ask the model a question directly without any examples. The model relies solely on pre-trained knowledge." %}
+
+{% block theory %}
+<div class="theory-box">
+  Zero-shot prompting means giving the LLM a task description <strong>without any examples</strong>.
+  The model uses its pre-trained knowledge to respond. It's the simplest form and works well for general tasks.
+</div>
+<div class="tag-list">
+  <span class="chip chip-purple">Simple</span>
+  <span class="chip chip-blue">No examples needed</span>
+  <span class="chip chip-amber">General tasks</span>
+</div>
+<pre class="code-block"><span class="kw">prompt</span> = <span class="str">"""Classify the sentiment as Positive, Negative, or Neutral.
+Text: "I love the new features in this app!"
+Sentiment:"""</span></pre>
+<div class="theory-box">
+  <strong>Tips:</strong><br>
+  • Be clear and direct — state the task precisely<br>
+  • Use imperative verbs: "Classify", "Summarize", "Translate", "Extract"<br>
+  • Specify the exact output format you want<br>
+  • Add constraints like word limits or tone
+</div>
+{% endblock %}
+
+{% block lab %}
+<div class="lab-body">
+  <label>Task Instruction</label>
+  <input type="text" id="zs-task" value="Classify the emotion as: Joy, Anger, Sadness, Fear, or Surprise." />
+
+  <label style="margin-top:12px">Input Text</label>
+  <textarea id="zs-input" rows="3">I can't believe they cancelled my favorite show after such a cliffhanger ending!</textarea>
+
+  <div class="lab-actions">
+    <button class="btn btn-primary" onclick="runLab('zero-shot')">▶ Run Zero-Shot</button>
+    <span class="spinner" id="zero-shot-spin" style="display:none"></span>
+  </div>
+
+  <label style="margin-top:12px">Model Response</label>
+  <div class="response-box" id="zero-shot-response">Response will appear here...</div>
+</div>
+{% endblock %}
